@@ -16,7 +16,7 @@
           {{ block "main" . }}{{ end }}
         </main>
         <footer class="site-footer">
-          © 2026 Yuxin Wang · Last updated November 2026
+          © 2026 Yuxin Wang · Last updated {{ with .Lastmod }}{{ .Format "January 2006" }}{{ else }}November 2026{{ end }}
         </footer>
       </div>
     </div>

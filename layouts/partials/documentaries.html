@@ -1,0 +1,33 @@
+{{ range sort (where . "status" "published") "publication_date" "desc" }}
+  <article class="outreach-film" id="{{ .id }}" aria-labelledby="{{ .id }}-title">
+    {{ $film := . }}
+    {{ with .thumbnail }}
+      {{ if $film.bilibili_url }}
+        <a class="outreach-cover" href="{{ $film.bilibili_url }}" aria-label="Watch {{ $film.title_en }} on Bilibili"><img src="{{ . | relURL }}" width="832" height="468" alt=""></a>
+      {{ else }}
+        <img class="outreach-cover" src="{{ . | relURL }}" width="832" height="468" alt="Cover of {{ $film.title_en }}">
+      {{ end }}
+    {{ end }}
+    <div class="outreach-details">
+      <p class="outreach-meta">Economics Documentary{{ with .publication_date }} · <time datetime="{{ . }}">{{ time.Format "2 January 2006" . }}</time>{{ end }}</p>
+      <h2 id="{{ .id }}-title">{{ .title_en }}</h2>
+      {{ with .title_zh }}<p class="outreach-original" lang="zh-Hans">{{ . }}</p>{{ end }}
+      {{ with .description_en }}<p>{{ . }}</p>{{ end }}
+      {{ if or .language .duration }}<p class="outreach-meta">{{ .language }}{{ if and .language .duration }} · {{ end }}{{ .duration }}</p>{{ end }}
+      {{ if or .bilibili_url .youtube_url }}
+        <p class="outreach-watch">
+          {{ with .bilibili_url }}<a href="{{ . }}">Watch on Bilibili</a>{{ end }}
+          {{ with .youtube_url }}<a href="{{ . }}">Watch on YouTube</a>{{ end }}
+        </p>
+      {{ end }}
+      {{ with .references }}
+        <div class="outreach-references">
+          <h3>Research featured</h3>
+          {{ range . }}
+            <p>{{ .author }}. {{ if .url }}<a href="{{ .url }}">{{ .title }}</a>{{ else }}{{ .title }}{{ end }}. {{ with .journal }}<cite>{{ . }}</cite>{{ end }}{{ with .details }} {{ . }}.{{ end }}</p>
+          {{ end }}
+        </div>
+      {{ end }}
+    </div>
+  </article>
+{{ end }}

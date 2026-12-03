@@ -28,6 +28,9 @@
         <div class="page-content">
           {{ $.Content }}
         </div>
+        {{ with $.Params.documentaries }}
+          {{ partial "documentaries.html" . }}
+        {{ end }}
       {{ end }}
     {{ end }}
   </article>

@@ -18,6 +18,9 @@ en:
       - name: CV
         pageRef: /cv
         weight: 30
+      - name: Research Outreach
+        pageRef: /research-outreach
+        weight: 35
       - name: Contact
         pageRef: /contact
         weight: 40

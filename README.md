@@ -72,4 +72,8 @@ Navigation and identity settings are in `config/_default/languages.yaml`. Shared
 
 Replace `static/uploads/Yuxin_Wang_CV.pdf` when the CV changes, keeping the filename unchanged so existing links continue to work.
 
-Future sections can be added later as new Markdown files without changing the current navigation until the content is ready.
+### Add a Research Outreach documentary
+
+Place the film’s official 16:9 cover in `static/images/outreach/` as a compressed WebP. In `content/research-outreach.en.md`, copy one item under `documentaries` and give it a unique `id`. Set the titles, description, cover path (starting with `images/outreach/`), language, release date (quoted `YYYY-MM-DD`), and Bilibili URL. Under `references`, credit the original authors and link each featured paper to its DOI or publisher. Optional fields such as `duration` and `youtube_url` may be omitted.
+
+Mark a released film `status: published` and update the page’s `lastmod` date. The list shows only published records, newest release first. Preview at `/research-outreach/` with `hugo server`.
