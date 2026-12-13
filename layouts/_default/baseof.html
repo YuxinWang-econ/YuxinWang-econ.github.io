@@ -3,22 +3,35 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark light">
     <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} · {{ .Site.Title }}{{ end }}</title>
     <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ with .Summary }}{{ . | plainify }}{{ else }}{{ .Site.Params.description }}{{ end }}{{ end }}">
     <link rel="canonical" href="{{ .Permalink }}">
+    <link rel="icon" type="image/svg+xml" href="{{ "images/yw.svg" | relURL }}">
+    <link rel="preload" href="{{ "fonts/space-grotesk-latin.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+    <script>
+      try {
+        if (localStorage.getItem("yw-theme") === "light") document.documentElement.dataset.theme = "light";
+      } catch {}
+    </script>
     <link rel="stylesheet" href="{{ "css/site.css" | relURL }}">
+    {{ $site := resources.Get "js/site.js" | minify | fingerprint }}
+    <script src="{{ $site.RelPermalink }}" defer></script>
+    {{ if .IsHome }}
+      {{ $globe := resources.Get "js/globe.js" | js.Build (dict "minify" true) | fingerprint }}
+      <script src="{{ $globe.RelPermalink }}" defer></script>
+    {{ end }}
   </head>
-  <body>
-    <div class="site-shell">
-      {{ partial "header.html" . }}
-      <div class="content-column">
-        <main id="main-content">
-          {{ block "main" . }}{{ end }}
-        </main>
-        <footer class="site-footer">
-          © 2026 Yuxin Wang · Last updated {{ with .Lastmod }}{{ .Format "January 2006" }}{{ else }}November 2026{{ end }}
-        </footer>
-      </div>
-    </div>
+  <body{{ if .IsHome }} class="home"{{ end }}>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    {{ partial "header.html" . }}
+    <main id="main-content">
+      {{ block "main" . }}{{ end }}
+    </main>
+    <footer class="site-footer frame">
+      <span>© {{ now.Year }} {{ .Site.Title }}</span>
+      <a href="mailto:{{ .Site.Params.email }}">{{ .Site.Params.email }}</a>
+      <span>Last updated {{ with .Lastmod }}{{ .Format "January 2006" }}{{ else }}November 2026{{ end }}</span>
+    </footer>
   </body>
 </html>

@@ -1,5 +1,49 @@
 {{ define "main" }}
-  <article class="home-content">
-    {{ .Content }}
-  </article>
+  <section class="hero" aria-labelledby="profile-title">
+    <div class="frame hero-inner">
+      <div class="profile">
+        <p class="eyebrow">{{ .Site.Params.position }}</p>
+        <h1 id="profile-title">{{ .Site.Title }}</h1>
+        <p class="institution">{{ partial "icon.html" "building" }}{{ .Site.Params.institution }}</p>
+        <p class="intro">{{ .Params.focus }}</p>
+        <div class="actions">
+          <a class="button primary" href="{{ relref . "/research" }}">View Research {{ partial "icon.html" "arrow" }}</a>
+          {{ with .Site.GetPage "/cv" }}
+            <a class="button" href="{{ .Params.cv_url }}">{{ partial "icon.html" "file" }} View CV</a>
+          {{ end }}
+        </div>
+      </div>
+      <div class="atlas" hidden>
+        <canvas id="globe" aria-label="Interactive globe with illustrative connections between cities. Drag or use arrow keys to rotate. Press Home to reset." tabindex="0"></canvas>
+        <div class="atlas-controls">
+          <button type="button" class="icon-button" id="motion" aria-label="Pause animation">
+            {{ partial "icon.html" "pause" }}{{ partial "icon.html" "play" }}
+          </button>
+          <span>{{ partial "icon.html" "rotate" }} Drag to rotate</span>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="frame lower">
+    <section class="bio" aria-labelledby="about">
+      <h2 class="section-title" id="about">About Me</h2>
+      {{ .Content }}
+      <div class="contact-row" id="contact">
+        <a href="mailto:{{ .Site.Params.email }}">{{ .Site.Params.email }} {{ partial "icon.html" "external" }}</a>
+        <a href="{{ .Site.Params.github }}">GitHub {{ partial "icon.html" "external" }}</a>
+      </div>
+    </section>
+    {{ with .Site.GetPage "/research-outreach" }}
+      {{ $url := .RelPermalink }}
+      {{ range first 1 (sort (where .Params.documentaries "status" "published") "publication_date" "desc") }}
+        <aside class="featured" aria-labelledby="outreach">
+          <h2 class="section-title" id="outreach">Research Outreach</h2>
+          <a class="film-link" href="{{ $url }}#{{ .id }}">
+            {{ with .thumbnail }}<img loading="lazy" width="832" height="468" src="{{ . | relURL }}" alt="">{{ end }}
+            <span>{{ .title_en }} {{ partial "icon.html" "arrow" }}</span>
+          </a>
+        </aside>
+      {{ end }}
+    {{ end }}
+  </div>
 {{ end }}

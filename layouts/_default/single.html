@@ -1,34 +1,32 @@
 {{ define "main" }}
-  <article class="page">
-    <header class="page-header">
+  <article class="frame page">
+    <header class="page-heading">
       <h1>{{ .Title }}</h1>
     </header>
-
     {{ with .Params.experience }}
       <section class="research-experience" aria-labelledby="research-experience-title">
-        <h2 id="research-experience-title">Research Experience</h2>
-        <article class="research-entry">
-          <h3>{{ .title }}</h3>
-          <p class="research-authors">{{ .authors }}</p>
-          <p class="research-publication"><em>{{ .paper_label }}</em> · <a href="{{ .paper_url }}" target="_blank" rel="noopener noreferrer">NBER</a> · <a href="{{ .pdf_url }}">PDF</a></p>
-          <div class="research-role">
-            <p><strong>{{ .role }}</strong>, {{ .institution }}</p>
-            <p>Supervisors: {{ .supervisors }}</p>
-          </div>
-          <p class="research-description">{{ .description }}</p>
-        </article>
+        <h2 class="eyebrow" id="research-experience-title">Research Experience</h2>
+        <h3>{{ .title }}</h3>
+        <p class="research-authors">{{ .authors }}</p>
+        <p class="research-publication">{{ .paper_label }}</p>
+        <div class="research-role">
+          <p><strong>{{ .role }}</strong>, {{ .institution }}</p>
+          <p>Supervisors: {{ .supervisors }}</p>
+        </div>
+        <p>{{ .description }}</p>
+        <div class="actions">
+          <a href="{{ .paper_url }}" class="button primary">View on NBER {{ partial "icon.html" "external" }}</a>
+        </div>
       </section>
     {{ else }}
       {{ with .Params.cv_url }}
-        <div class="cv-links">
-          <a href="{{ . }}" target="_blank" rel="noopener noreferrer">View CV</a>
-          <a href="{{ . }}" download>Download CV</a>
+        <div class="actions">
+          <a href="{{ . }}" class="button primary" target="_blank" rel="noopener noreferrer">View CV {{ partial "icon.html" "external" }}</a>
+          <a href="{{ . }}" class="button" download>{{ partial "icon.html" "download" }} Download CV</a>
         </div>
       {{ else }}
-        <div class="page-content">
-          {{ $.Content }}
-        </div>
-        {{ with $.Params.documentaries }}
+        <div class="page-content">{{ .Content }}</div>
+        {{ with .Params.documentaries }}
           {{ partial "documentaries.html" . }}
         {{ end }}
       {{ end }}

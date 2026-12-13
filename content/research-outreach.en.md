@@ -1,8 +1,24 @@
 ---
 title: "Research Outreach"
 summary: "Chinese-language economics documentaries by Yuxin Wang on international trade, industrial policy, and economic history."
-lastmod: 2026-12-03
+lastmod: 2026-12-13
 documentaries:
+  - id: transatlantic-cable
+    status: published
+    title_en: "How Did an Undersea Cable Undercut Liverpool’s Cotton Merchants?"
+    title_zh: "一根海底电缆，怎么抢走了利物浦老商号的生意？"
+    description_en: "Before 1866, news of cotton prices crossed the Atlantic by ship. Drawing on the Brown family’s letters and historical price data, this film traces how the telegraph let New York exporters and British mills strike deals while the cotton was still at sea."
+    thumbnail: "images/outreach/transatlantic-cable.webp"
+    publication_date: "2026-12-11"
+    language: "Mandarin Chinese"
+    duration: "13:32"
+    bilibili_url: "https://www.bilibili.com/video/BV1iBCtzAEAs/"
+    references:
+      - author: "Claudia Steinwender"
+        title: "Real Effects of Information Frictions: When the States and the Kingdom Became United"
+        journal: "American Economic Review"
+        details: "108 (3), 2018, 657–696"
+        url: "https://www.aeaweb.org/articles?id=10.1257/aer.20150681"
   - id: south-korea
     status: published
     title_en: "How Did South Korea Become an Industrial Power?"

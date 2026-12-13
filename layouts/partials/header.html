@@ -1,11 +1,22 @@
-<header class="site-sidebar">
-  <div class="identity">
-    <a class="site-name" href="{{ relLangURL "/" }}">{{ .Site.Title }}</a>
-    <p>{{ .Site.Params.position }}<br>{{ .Site.Params.institution }}</p>
+<header class="site-header">
+  <div class="frame header-bar">
+    <a class="identity" href="{{ "/" | relURL }}" aria-label="{{ .Site.Title }} home">
+      <img src="{{ "images/yw.svg" | relURL }}" width="52" height="33" alt="">
+      <span>{{ .Site.Title }}</span>
+    </a>
+    <nav class="site-nav" id="primary-nav" aria-label="Primary navigation">
+      {{ range .Site.Menus.main }}
+        <a href="{{ .URL }}"{{ if $.IsMenuCurrent "main" . }} aria-current="page"{{ end }}>{{ .Name }}</a>
+      {{ end }}
+    </nav>
+    <div class="header-actions">
+      <a class="icon-button" href="{{ .Site.Params.github }}" aria-label="GitHub profile">{{ partial "icon.html" "github" }}</a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Switch to light mode" hidden>
+        {{ partial "icon.html" "sun" }}{{ partial "icon.html" "moon" }}
+      </button>
+      <button class="icon-button menu-toggle" type="button" aria-controls="primary-nav" aria-expanded="false" aria-label="Open navigation" hidden>
+        {{ partial "icon.html" "menu" }}{{ partial "icon.html" "close" }}
+      </button>
+    </div>
   </div>
-  <nav class="site-nav" aria-label="Primary navigation">
-    {{ range .Site.Menus.main }}
-      <a href="{{ .URL }}"{{ if $.IsMenuCurrent "main" . }} aria-current="page"{{ end }}>{{ .Name }}</a>
-    {{ end }}
-  </nav>
 </header>

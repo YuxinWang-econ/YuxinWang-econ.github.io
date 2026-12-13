@@ -7,6 +7,8 @@ en:
     description: Academic website of Yuxin Wang, Research Assistant at CIFER, Tsinghua University.
     position: Research Assistant
     institution: CIFER, Tsinghua University
+    email: wangyx356@gmail.com
+    github: https://github.com/YuxinWang-econ
   menus:
     main:
       - name: Home
